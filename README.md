@@ -131,7 +131,7 @@ Model predictions do not replace epidemiological expertise or public health deci
 
 **Authors:**
 - [Airton de Souza Oliveira](https://github.com/AirtonSZ)
-- [Daniel Marçal Nogueira](https://github.com/)
-- [Tarabey Brito](https://github.com/)
+- [Daniel Marçal Nogueira](https://github.com/1nog)
+- [Tarabey Brito](https://github.comtarabeybrito)
 
 **Project:** Data Science | Machine Learning | Public Health | Epidemiological Surveillance
