@@ -43,10 +43,11 @@ The modeling pipeline includes:
 ```text
 dengue_surveillance_data_science/
 │
-├── characterization.ipynb  # Exploratory analysis and epidemiological characterization
-├── modelling.ipynb         # Feature engineering, predictive modeling and evaluation
-├── requirements.txt        # Python dependencies
-└── README.md               # Project documentation
+├── download_data.ipynb      # Downloads and extracts the SINAN dataset
+├── characterization.ipynb   # Epidemiological characterization and EDA
+├── modelling.ipynb          # Feature engineering and predictive modeling
+├── requirements.txt         # Python dependencies
+└── README.md                # Project documentation
 ```
 
 ## Technologies
@@ -89,13 +90,22 @@ Install the required dependencies:
 pip install -r requirements.txt
 ```
 
-### Data Preparation
+### Data Acquisition
 
-Run `download_data.ipynb` to download and place the source data at:
+The project includes an automated data acquisition notebook that downloads the 2026 SINAN dengue notification dataset directly from the Brazilian Ministry of Health's public data repository.
+
+The notebook retrieves the compressed CSV file and extracts it into the `dengue_sinan/` directory.
+
+Source:
+[DATASUS – SINAN Dengue Dataset](https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SINAN/Dengue/csv/DENGBR26.csv.zip)
+
+The resulting dataset is saved as:
 
 ```text
 dengue_sinan/DENGBR26.csv
 ```
+
+No manual dataset download is required.
 
 ### Running the Project
 
@@ -105,13 +115,16 @@ Launch Jupyter Notebook:
 jupyter notebook
 ```
 
-Run the notebooks in the following order:
+Execute the notebooks in the following order:
 
-1. `download_data.ipynb`
-2. `characterization.ipynb`
-3. `modelling.ipynb`
+1. `download_data.ipynb` – Downloads and extracts the raw SINAN dengue notification dataset.
+2. `characterization.ipynb` – Performs data preparation, epidemiological characterization, and generates datasets for Tableau.
+3. `modelling.ipynb` – Performs municipality-level aggregation, feature engineering, classification, and model evaluation.
 
-The analysis generates processed CSV files in the `tableau_data/` directory, which can be used for further visualization in Tableau.
+The generated datasets are organized into the following directories:
+
+- `dengue_sinan/`: Raw dengue notification data downloaded from SINAN.
+- `tableau_data/`: Processed datasets, epidemiological summaries, model comparison results, and data for Precision-Recall and ROC curves.
 
 ## Data Source
 
